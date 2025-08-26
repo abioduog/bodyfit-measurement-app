@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>USER_TUTORIAL.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/* https://github.com/microsoft/vscode/blob/master/extensions/markdown-language-features/media/markdown.css */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family: var(--vscode-markdown-font-family, -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif);
+	font-size: var(--vscode-markdown-font-size, 14px);
+	padding: 0 26px;
+	line-height: var(--vscode-markdown-line-height, 22px);
+	word-wrap: break-word;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-light.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-dark.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line .code-line:hover:before {
+	border-left: none;
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom-width: 1px;
+	border-bottom-style: solid;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left-width: 5px;
+	border-left-style: solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 1em;
+	line-height: 1.357em;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+pre code {
+	color: var(--vscode-editor-foreground);
+	tab-size: 4;
+}
+
+/** Theming */
+
+.vscode-light pre {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+</style>
+
+<style>
+/* Tomorrow Theme */
+/* http://jmblog.github.com/color-themes-for-google-code-highlightjs */
+/* Original theme - https://github.com/chriskempson/tomorrow-theme */
+
+/* Tomorrow Comment */
+.hljs-comment,
+.hljs-quote {
+	color: #8e908c;
+}
+
+/* Tomorrow Red */
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-regexp,
+.hljs-deletion {
+	color: #c82829;
+}
+
+/* Tomorrow Orange */
+.hljs-number,
+.hljs-built_in,
+.hljs-builtin-name,
+.hljs-literal,
+.hljs-type,
+.hljs-params,
+.hljs-meta,
+.hljs-link {
+	color: #f5871f;
+}
+
+/* Tomorrow Yellow */
+.hljs-attribute {
+	color: #eab700;
+}
+
+/* Tomorrow Green */
+.hljs-string,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-addition {
+	color: #718c00;
+}
+
+/* Tomorrow Blue */
+.hljs-title,
+.hljs-section {
+	color: #4271ae;
+}
+
+/* Tomorrow Purple */
+.hljs-keyword,
+.hljs-selector-tag {
+	color: #8959a8;
+}
+
+.hljs {
+	display: block;
+	overflow-x: auto;
+	color: #4d4d4c;
+	padding: 0.5em;
+}
+
+.hljs-emphasis {
+	font-style: italic;
+}
+
+.hljs-strong {
+	font-weight: bold;
+}
+</style>
+
+<style>
+/*
+ * Markdown PDF CSS
+ */
+
+ body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", "Ubuntu", "Droid Sans", sans-serif, "Meiryo";
+	padding: 0 12px;
+}
+
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+code {
+	font-size: 14px;
+	line-height: 19px;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+</style>
+
+<script src="https://unpkg.com/mermaid/dist/mermaid.min.js"></script>
+</head>
+<body>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: document.body.classList.contains('vscode-dark') || document.body.classList.contains('vscode-high-contrast')
+          ? 'dark'
+          : 'default'
+    });
+  </script>
+<h1 id="bodyfit-user-tutorial-guide">BodyFit User Tutorial Guide</h1>
+<h2 id="%F0%9F%93%9A-complete-guide-for-all-users">📚 Complete Guide for All Users</h2>
+<p>Welcome to BodyFit - Nigeria's first professional photo-based body measurement platform. This comprehensive tutorial covers all user types and scenarios.</p>
+<hr>
+<h2 id="%F0%9F%8E%AF-user-types-overview">🎯 User Types Overview</h2>
+<table>
+<thead>
+<tr>
+<th>User Type</th>
+<th>Description</th>
+<th>Primary Goals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>👤 Clients</strong></td>
+<td>People getting measured</td>
+<td>Get accurate measurements for tailoring</td>
+</tr>
+<tr>
+<td><strong>✂️ Tailors</strong></td>
+<td>Fashion professionals</td>
+<td>Manage client measurements &amp; orders</td>
+</tr>
+<tr>
+<td><strong>👔 Business Owners</strong></td>
+<td>Fashion house owners</td>
+<td>Oversee operations &amp; quality</td>
+</tr>
+<tr>
+<td><strong>🔧 Administrators</strong></td>
+<td>System managers</td>
+<td>Configure and maintain platform</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1 id="%F0%9F%91%A4-client-tutorial">👤 CLIENT TUTORIAL</h1>
+<p><em>&quot;Getting your perfect measurements made easy&quot;</em></p>
+<h2 id="step-1-getting-started">Step 1: Getting Started</h2>
+<h3 id="accessing-bodyfit">Accessing BodyFit</h3>
+<ol>
+<li><strong>Open your browser</strong> and visit: http://localhost:4156/index.html</li>
+<li><strong>On the landing page</strong>, click <strong>&quot;Get Measured&quot;</strong></li>
+<li><strong>Read the welcome message</strong> about our Nigerian-optimized platform</li>
+</ol>
+<h3 id="understanding-processing-modes">Understanding Processing Modes</h3>
+<p>Choose based on your budget and accuracy needs:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Cost</th>
+<th>Accuracy</th>
+<th>Best For</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Basic</strong></td>
+<td>FREE</td>
+<td>±3-4cm</td>
+<td>Budget-conscious clients</td>
+</tr>
+<tr>
+<td><strong>Standard</strong></td>
+<td>₦8/session</td>
+<td>±2-3cm</td>
+<td>Recommended for most</td>
+</tr>
+<tr>
+<td><strong>Premium</strong></td>
+<td>₦25/session</td>
+<td>±2cm</td>
+<td>High-end fashion</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-2-providing-your-information">Step 2: Providing Your Information</h2>
+<h3 id="personal-details-form">Personal Details Form</h3>
+<p>Fill out all required fields:</p>
+<ol>
+<li>
+<p><strong>Full Name</strong>: Your complete name as you want it on records</p>
+<ul>
+<li>Example: &quot;Adebayo Johnson&quot;</li>
+</ul>
+</li>
+<li>
+<p><strong>Phone Number</strong>: Nigerian number with proper format</p>
+<ul>
+<li>✅ Correct: +234 801 234 5678</li>
+<li>❌ Wrong: 08012345678</li>
+<li><strong>Supported Networks</strong>: MTN, Airtel, Glo, 9mobile</li>
+</ul>
+</li>
+<li>
+<p><strong>Email Address</strong>: For receiving measurement results</p>
+<ul>
+<li>Example: adebayo.johnson@gmail.com</li>
+</ul>
+</li>
+<li>
+<p><strong>Location</strong>: Your city/state in Nigeria</p>
+<ul>
+<li>Example: &quot;Lagos, Lagos State&quot;</li>
+</ul>
+</li>
+<li>
+<p><strong>Height</strong>: Your height in centimeters</p>
+<ul>
+<li>Use a tape measure against the wall</li>
+<li>Example: 175.5 cm</li>
+</ul>
+</li>
+<li>
+<p><strong>Garment Type</strong>: What you're making</p>
+<ul>
+<li>Options: Agbada, Kaftan, Suit, Dress, Shirt, etc.</li>
+</ul>
+</li>
+</ol>
+<h3 id="ndpr-consent-required-by-nigerian-law">NDPR Consent (Required by Nigerian Law)</h3>
+<ul>
+<li>✅ <strong>Read carefully</strong>: Data protection information</li>
+<li>✅ <strong>Check consent box</strong>: &quot;I agree to data processing&quot;</li>
+<li>✅ <strong>Understand retention</strong>: Photos deleted after 90 days</li>
+</ul>
+<h2 id="step-3-download--print-calibration-sheet">Step 3: Download &amp; Print Calibration Sheet</h2>
+<h3 id="why-you-need-this">Why You Need This</h3>
+<ul>
+<li>Converts pixels to centimeters</li>
+<li>Ensures measurement accuracy</li>
+<li>Required for all processing modes</li>
+</ul>
+<h3 id="download-process">Download Process</h3>
+<ol>
+<li><strong>Click &quot;Download Calibration Sheet&quot;</strong></li>
+<li><strong>Save the PDF</strong> to your device</li>
+<li><strong>Print on A4 paper</strong> (white, clean)</li>
+<li><strong>DO NOT scale or resize</strong> when printing</li>
+</ol>
+<h3 id="printing-requirements">Printing Requirements</h3>
+<ul>
+<li>✅ <strong>Paper</strong>: White A4 (21cm x 29.7cm)</li>
+<li>✅ <strong>Quality</strong>: High quality, no blurring</li>
+<li>✅ <strong>Settings</strong>: Actual size, no scaling</li>
+<li>❌ <strong>Avoid</strong>: Colored paper, poor quality printers</li>
+</ul>
+<h2 id="step-4-photo-capture-process">Step 4: Photo Capture Process</h2>
+<h3 id="setup-requirements">Setup Requirements</h3>
+<ol>
+<li><strong>Good Lighting</strong>: Natural daylight preferred</li>
+<li><strong>Plain Background</strong>: White/light colored wall</li>
+<li><strong>Minimal Clothing</strong>: Form-fitting clothes</li>
+<li><strong>Helper</strong>: Someone to take photos (recommended)</li>
+</ol>
+<h3 id="camera-position">Camera Position</h3>
+<ul>
+<li><strong>Distance</strong>: 2-3 meters from subject</li>
+<li><strong>Height</strong>: Camera at chest level</li>
+<li><strong>Angle</strong>: Keep camera straight and level</li>
+</ul>
+<h3 id="photo-1-front-view">Photo 1: Front View</h3>
+<p><strong>Purpose</strong>: Full body front measurements</p>
+<p><strong>Client Position</strong>:</p>
+<ul>
+<li>Stand straight, arms slightly away from body</li>
+<li>Feet shoulder-width apart</li>
+<li>Look straight ahead</li>
+<li>Calibration sheet placed beside left foot</li>
+</ul>
+<p><strong>Camera Instructions</strong>:</p>
+<ul>
+<li>Include full body (head to toe)</li>
+<li>Center the person in frame</li>
+<li>Ensure calibration sheet is clearly visible</li>
+<li>Take photo when client is still</li>
+</ul>
+<p><strong>Common Mistakes</strong>:</p>
+<ul>
+<li>❌ Arms too close to body</li>
+<li>❌ Calibration sheet too far away</li>
+<li>❌ Poor lighting on sheet</li>
+<li>❌ Person not centered</li>
+</ul>
+<h3 id="photo-2-side-view">Photo 2: Side View</h3>
+<p><strong>Purpose</strong>: Side profile measurements</p>
+<p><strong>Client Position</strong>:</p>
+<ul>
+<li>Turn 90° to the right</li>
+<li>Arms hanging naturally</li>
+<li>Same stance as front view</li>
+<li>Calibration sheet beside back foot</li>
+</ul>
+<p><strong>Camera Instructions</strong>:</p>
+<ul>
+<li>Capture complete side profile</li>
+<li>Include full body length</li>
+<li>Sheet should be clearly visible</li>
+<li>Ensure no body parts are hidden</li>
+</ul>
+<h3 id="photo-3-back-view">Photo 3: Back View</h3>
+<p><strong>Purpose</strong>: Back measurements and shoulder width</p>
+<p><strong>Client Position</strong>:</p>
+<ul>
+<li>Turn to show complete back</li>
+<li>Arms slightly away from body</li>
+<li>Stand straight and relaxed</li>
+<li>Calibration sheet beside right foot</li>
+</ul>
+<p><strong>Camera Instructions</strong>:</p>
+<ul>
+<li>Center the back view</li>
+<li>Include shoulders to heels</li>
+<li>Clear view of calibration sheet</li>
+<li>Good lighting on all areas</li>
+</ul>
+<h3 id="photo-4-arm-measurement">Photo 4: Arm Measurement</h3>
+<p><strong>Purpose</strong>: Arm length and circumference</p>
+<p><strong>Client Position</strong>:</p>
+<ul>
+<li>Stand facing camera</li>
+<li>Extend right arm horizontally</li>
+<li>Keep arm straight and level</li>
+<li>Place calibration sheet near extended hand</li>
+</ul>
+<p><strong>Camera Instructions</strong>:</p>
+<ul>
+<li>Focus on extended arm</li>
+<li>Include shoulder to fingertips</li>
+<li>Sheet should be near hand level</li>
+<li>Clear view of arm's full length</li>
+</ul>
+<h3 id="photo-quality-checklist">Photo Quality Checklist</h3>
+<p>Before uploading each photo, verify:</p>
+<ul>
+<li>✅ <strong>Clear Focus</strong>: No blurring on subject or sheet</li>
+<li>✅ <strong>Good Lighting</strong>: Even lighting, no harsh shadows</li>
+<li>✅ <strong>Complete View</strong>: All required body parts visible</li>
+<li>✅ <strong>Sheet Visible</strong>: Calibration sheet clearly readable</li>
+<li>✅ <strong>Proper Pose</strong>: Correct position as instructed</li>
+</ul>
+<h2 id="step-5-photo-upload--validation">Step 5: Photo Upload &amp; Validation</h2>
+<h3 id="upload-process">Upload Process</h3>
+<ol>
+<li><strong>Select Photo Type</strong>: Choose from dropdown menu</li>
+<li><strong>Browse &amp; Select</strong>: Choose photo from your device</li>
+<li><strong>Wait for Upload</strong>: Progress bar will show status</li>
+<li><strong>Check Validation</strong>: System checks photo quality</li>
+</ol>
+<h3 id="validation-checks">Validation Checks</h3>
+<p>The system automatically checks for:</p>
+<ul>
+<li><strong>Calibration Sheet Detection</strong>: Is the sheet visible?</li>
+<li><strong>Lighting Quality</strong>: Is lighting adequate?</li>
+<li><strong>Body Position</strong>: Is the pose correct?</li>
+<li><strong>Image Quality</strong>: Is the photo clear enough?</li>
+</ul>
+<h3 id="handling-validation-failures">Handling Validation Failures</h3>
+<p>If a photo fails validation:</p>
+<ol>
+<li><strong>Read the error message</strong> carefully</li>
+<li><strong>Retake the photo</strong> following instructions</li>
+<li><strong>Check common issues</strong>:
+<ul>
+<li>Sheet not visible or too far</li>
+<li>Poor lighting conditions</li>
+<li>Wrong body position</li>
+<li>Blurry or low-quality image</li>
+</ul>
+</li>
+</ol>
+<h2 id="step-6-processing--results">Step 6: Processing &amp; Results</h2>
+<h3 id="processing-time">Processing Time</h3>
+<ul>
+<li><strong>Basic Mode</strong>: 15-30 seconds</li>
+<li><strong>Standard Mode</strong>: 30-45 seconds</li>
+<li><strong>Premium Mode</strong>: 45-60 seconds</li>
+</ul>
+<h3 id="during-processing">During Processing</h3>
+<p>You'll see progress updates:</p>
+<ol>
+<li>🔄 &quot;Analyzing photos...&quot;</li>
+<li>📏 &quot;Detecting calibration...&quot;</li>
+<li>🤖 &quot;Extracting measurements...&quot;</li>
+<li>✅ &quot;Processing complete!&quot;</li>
+</ol>
+<h3 id="understanding-your-results">Understanding Your Results</h3>
+<h4 id="confidence-scores">Confidence Scores</h4>
+<p>Each measurement includes a confidence level:</p>
+<ul>
+<li><strong>🟢 High (80-100%)</strong>: Very reliable</li>
+<li><strong>🟡 Medium (60-79%)</strong>: Generally good</li>
+<li><strong>🔴 Low (&lt;60%)</strong>: May need tape verification</li>
+</ul>
+<h4 id="measurement-categories">Measurement Categories</h4>
+<p>Your results include 35+ measurements:</p>
+<p><strong>👤 Personal Info</strong></p>
+<ul>
+<li>Height, weight estimates</li>
+<li>Body type classification</li>
+</ul>
+<p><strong>🫱 Upper Body</strong></p>
+<ul>
+<li>Chest/bust circumference</li>
+<li>Shoulder width</li>
+<li>Back width</li>
+<li>Neck circumference</li>
+</ul>
+<p><strong>🔄 Core Body</strong></p>
+<ul>
+<li>Waist circumference</li>
+<li>Hip measurements</li>
+<li>Rise measurements</li>
+</ul>
+<p><strong>🦵 Lower Body</strong></p>
+<ul>
+<li>Thigh circumference</li>
+<li>Knee, calf, ankle</li>
+<li>Inseam, outseam</li>
+</ul>
+<p><strong>💪 Arms</strong></p>
+<ul>
+<li>Bicep circumference</li>
+<li>Forearm measurements</li>
+<li>Arm length</li>
+</ul>
+<h4 id="tape-measure-override">Tape Measure Override</h4>
+<p>For critical measurements:</p>
+<ol>
+<li><strong>Use a tape measure</strong> for verification</li>
+<li><strong>Click &quot;Override with Tape&quot;</strong></li>
+<li><strong>Enter manual measurement</strong></li>
+<li><strong>Note will be added</strong> to your record</li>
+</ol>
+<h2 id="step-7-reviewing--exporting-results">Step 7: Reviewing &amp; Exporting Results</h2>
+<h3 id="review-process">Review Process</h3>
+<ol>
+<li><strong>Check all measurements</strong> carefully</li>
+<li><strong>Verify critical dimensions</strong> for your garment</li>
+<li><strong>Use tape override</strong> for any concerns</li>
+<li><strong>Add notes</strong> if needed</li>
+</ol>
+<h3 id="export-options">Export Options</h3>
+<h4 id="csv-export">CSV Export</h4>
+<ul>
+<li><strong>Use</strong>: Data analysis, spreadsheet work</li>
+<li><strong>Contains</strong>: All measurements in comma-separated format</li>
+<li><strong>Best for</strong>: Tailors with measurement systems</li>
+</ul>
+<h4 id="excel-export">Excel Export</h4>
+<ul>
+<li><strong>Use</strong>: Professional measurement reports</li>
+<li><strong>Contains</strong>: Formatted measurements with categories</li>
+<li><strong>Best for</strong>: Fashion houses, detailed records</li>
+</ul>
+<h4 id="whatsapp-sharing">WhatsApp Sharing</h4>
+<ul>
+<li><strong>Use</strong>: Send directly to your tailor</li>
+<li><strong>Contains</strong>: Summary of key measurements</li>
+<li><strong>Best for</strong>: Quick sharing with Nigerian tailors</li>
+</ul>
+<h3 id="whatsapp-integration">WhatsApp Integration</h3>
+<ol>
+<li><strong>Click &quot;Share via WhatsApp&quot;</strong></li>
+<li><strong>Choose your tailor</strong> from contacts</li>
+<li><strong>Message auto-generated</strong> with measurements</li>
+<li><strong>Add personal notes</strong> if needed</li>
+</ol>
+<h2 id="step-8-follow-up--support">Step 8: Follow-up &amp; Support</h2>
+<h3 id="what-happens-next">What Happens Next?</h3>
+<ol>
+<li><strong>Tailor receives</strong> your measurements</li>
+<li><strong>Fitting appointments</strong> can be scheduled</li>
+<li><strong>Garment creation</strong> begins</li>
+<li><strong>Final fitting</strong> for adjustments</li>
+</ol>
+<h3 id="getting-support">Getting Support</h3>
+<ul>
+<li><strong>📱 WhatsApp</strong>: +234-800-BODYFIT</li>
+<li><strong>📧 Email</strong>: support@bodyfit.ng</li>
+<li><strong>🕐 Hours</strong>: Mon-Fri 8AM-6PM WAT</li>
+<li><strong>🚨 Emergency</strong>: Same-day response guaranteed</li>
+</ul>
+<hr>
+<h1 id="%E2%9C%82%EF%B8%8F-tailor-tutorial">✂️ TAILOR TUTORIAL</h1>
+<p><em>&quot;Managing your clients' measurements professionally&quot;</em></p>
+<h2 id="overview-for-tailors">Overview for Tailors</h2>
+<p>As a professional tailor, BodyFit helps you:</p>
+<ul>
+<li>Receive accurate client measurements</li>
+<li>Manage multiple clients efficiently</li>
+<li>Export data for your workflow</li>
+<li>Maintain professional records</li>
+</ul>
+<h2 id="step-1-accessing-the-tailor-dashboard">Step 1: Accessing the Tailor Dashboard</h2>
+<h3 id="login-process">Login Process</h3>
+<ol>
+<li><strong>From landing page</strong>, click <strong>&quot;Tailor Access&quot;</strong></li>
+<li><strong>Enter your credentials</strong> (or create account)</li>
+<li><strong>Access dashboard</strong> with all client sessions</li>
+</ol>
+<h3 id="dashboard-overview">Dashboard Overview</h3>
+<p>Your dashboard shows:</p>
+<ul>
+<li><strong>Recent Sessions</strong>: Latest client measurements</li>
+<li><strong>Pending Reviews</strong>: Sessions needing your attention</li>
+<li><strong>Completed Orders</strong>: Finished measurement sessions</li>
+<li><strong>Client Database</strong>: All your client records</li>
+</ul>
+<h2 id="step-2-managing-client-sessions">Step 2: Managing Client Sessions</h2>
+<h3 id="session-status-types">Session Status Types</h3>
+<ul>
+<li><strong>🟡 Pending</strong>: Client started but not completed</li>
+<li><strong>🔄 Processing</strong>: Measurements being calculated</li>
+<li><strong>✅ Complete</strong>: Ready for review and use</li>
+<li><strong>📋 Reviewed</strong>: You've reviewed and approved</li>
+</ul>
+<h3 id="reviewing-new-sessions">Reviewing New Sessions</h3>
+<ol>
+<li><strong>Click on client session</strong> from dashboard</li>
+<li><strong>Review all measurements</strong> carefully</li>
+<li><strong>Check confidence scores</strong>:
+<ul>
+<li>High confidence: Generally reliable</li>
+<li>Low confidence: Consider requesting retake</li>
+</ul>
+</li>
+</ol>
+<h3 id="quality-control-process">Quality Control Process</h3>
+<p>For each measurement:</p>
+<ol>
+<li><strong>Compare with previous</strong> client records (if available)</li>
+<li><strong>Check for obvious errors</strong> (unusually large/small)</li>
+<li><strong>Verify critical measurements</strong> for planned garment</li>
+<li><strong>Flag questionable results</strong> for client confirmation</li>
+</ol>
+<h2 id="step-3-client-communication">Step 3: Client Communication</h2>
+<h3 id="whatsapp-integration-for-tailors">WhatsApp Integration for Tailors</h3>
+<p><strong>Automated Messages Available</strong>:</p>
+<ul>
+<li>Welcome new clients</li>
+<li>Confirm measurement receipt</li>
+<li>Request clarifications</li>
+<li>Schedule fitting appointments</li>
+<li>Send completion updates</li>
+</ul>
+<h3 id="message-templates">Message Templates</h3>
+<p>Pre-configured for Nigerian market:</p>
+<pre class="hljs"><code><div>&quot;Hello [Client Name], your measurements have been received. 
+Your [Garment Type] will be ready for fitting on [Date]. 
+Location: [Your Shop Address]. 
+Reply to confirm. - [Your Business Name]&quot;
+</div></code></pre>
+<h3 id="professional-communication">Professional Communication</h3>
+<ul>
+<li><strong>Always confirm receipt</strong> of measurements</li>
+<li><strong>Set clear expectations</strong> on timing</li>
+<li><strong>Provide fitting schedules</strong></li>
+<li><strong>Maintain professional tone</strong></li>
+</ul>
+<h2 id="step-4-working-with-measurements">Step 4: Working with Measurements</h2>
+<h3 id="understanding-the-data-format">Understanding the Data Format</h3>
+<p>Each client record includes:</p>
+<ul>
+<li><strong>Personal Information</strong>: Name, phone, email, location</li>
+<li><strong>Physical Attributes</strong>: Height, estimated weight</li>
+<li><strong>35+ Measurements</strong>: All in centimeters</li>
+<li><strong>Confidence Scores</strong>: Reliability indicators</li>
+<li><strong>Processing Mode Used</strong>: Basic/Standard/Premium</li>
+</ul>
+<h3 id="critical-measurements-by-garment-type">Critical Measurements by Garment Type</h3>
+<h4 id="mens-agbada">Men's Agbada</h4>
+<p>Primary measurements:</p>
+<ul>
+<li>Shoulder width</li>
+<li>Chest circumference</li>
+<li>Full length (shoulder to floor)</li>
+<li>Arm length</li>
+<li>Neck circumference</li>
+</ul>
+<h4 id="womens-dressgown">Women's Dress/Gown</h4>
+<p>Primary measurements:</p>
+<ul>
+<li>Bust circumference</li>
+<li>Waist circumference</li>
+<li>Hip circumference</li>
+<li>Full length</li>
+<li>Shoulder width</li>
+</ul>
+<h4 id="mens-suit">Men's Suit</h4>
+<p>Primary measurements:</p>
+<ul>
+<li>Chest circumference</li>
+<li>Waist circumference</li>
+<li>Inside leg</li>
+<li>Outside leg</li>
+<li>Arm length</li>
+<li>Shoulder width</li>
+</ul>
+<h3 id="measurement-verification">Measurement Verification</h3>
+<p><strong>When to request re-measurement</strong>:</p>
+<ul>
+<li>Confidence score below 60%</li>
+<li>Measurement seems unrealistic</li>
+<li>Critical dimension unclear</li>
+<li>Client has complex body shape</li>
+</ul>
+<h2 id="step-5-data-export-and-integration">Step 5: Data Export and Integration</h2>
+<h3 id="export-formats">Export Formats</h3>
+<h4 id="excel-export-recommended">Excel Export (Recommended)</h4>
+<ul>
+<li><strong>Professional formatting</strong></li>
+<li><strong>Organized by measurement type</strong></li>
+<li><strong>Easy to read and file</strong></li>
+<li><strong>Compatible with most systems</strong></li>
+</ul>
+<h4 id="csv-export-technical">CSV Export (Technical)</h4>
+<ul>
+<li><strong>Machine-readable format</strong></li>
+<li><strong>For integration with tailoring software</strong></li>
+<li><strong>Database import ready</strong></li>
+<li><strong>Bulk processing capable</strong></li>
+</ul>
+<h3 id="integration-with-your-workflow">Integration with Your Workflow</h3>
+<ol>
+<li><strong>Download measurements</strong> in preferred format</li>
+<li><strong>Import into your system</strong> (if applicable)</li>
+<li><strong>Create client folder</strong> with measurements</li>
+<li><strong>Print physical copy</strong> for workshop reference</li>
+</ol>
+<h2 id="step-6-quality-management">Step 6: Quality Management</h2>
+<h3 id="setting-quality-standards">Setting Quality Standards</h3>
+<p>Establish thresholds for your business:</p>
+<ul>
+<li><strong>Minimum confidence score</strong>: e.g., 70%</li>
+<li><strong>Required measurements</strong>: Based on garment type</li>
+<li><strong>Re-measurement triggers</strong>: When to ask for new photos</li>
+</ul>
+<h3 id="client-education">Client Education</h3>
+<p>Help your clients get better measurements:</p>
+<ul>
+<li><strong>Share photo taking tips</strong></li>
+<li><strong>Recommend good lighting setups</strong></li>
+<li><strong>Explain calibration sheet importance</strong></li>
+<li><strong>Provide feedback on photo quality</strong></li>
+</ul>
+<h3 id="building-client-relationships">Building Client Relationships</h3>
+<ul>
+<li><strong>Acknowledge measurement receipt promptly</strong></li>
+<li><strong>Explain your process clearly</strong></li>
+<li><strong>Set realistic timeframes</strong></li>
+<li><strong>Follow up on satisfaction</strong></li>
+</ul>
+<hr>
+<h1 id="%F0%9F%91%94-business-owner-tutorial">👔 BUSINESS OWNER TUTORIAL</h1>
+<p><em>&quot;Managing your fashion business operations&quot;</em></p>
+<h2 id="overview-for-business-owners">Overview for Business Owners</h2>
+<p>As a fashion business owner, BodyFit provides:</p>
+<ul>
+<li>Operational efficiency improvements</li>
+<li>Client satisfaction monitoring</li>
+<li>Cost management insights</li>
+<li>Business growth analytics</li>
+</ul>
+<h2 id="step-1-business-dashboard-access">Step 1: Business Dashboard Access</h2>
+<h3 id="multi-location-management">Multi-location Management</h3>
+<ul>
+<li><strong>View all locations</strong> from central dashboard</li>
+<li><strong>Compare performance</strong> across branches</li>
+<li><strong>Manage staff access</strong> and permissions</li>
+<li><strong>Monitor system usage</strong> and costs</li>
+</ul>
+<h3 id="key-performance-indicators">Key Performance Indicators</h3>
+<p>Your dashboard tracks:</p>
+<ul>
+<li><strong>Daily Measurements</strong>: Sessions processed</li>
+<li><strong>Client Satisfaction</strong>: Feedback scores</li>
+<li><strong>Processing Costs</strong>: Monthly API usage</li>
+<li><strong>Staff Productivity</strong>: Sessions per tailor</li>
+<li><strong>Revenue Impact</strong>: Efficiency gains</li>
+</ul>
+<h2 id="step-2-cost-management">Step 2: Cost Management</h2>
+<h3 id="understanding-processing-costs">Understanding Processing Costs</h3>
+<h4 id="cost-per-session-by-mode">Cost Per Session by Mode</h4>
+<ul>
+<li><strong>Basic (Free)</strong>: ₦0 - Local processing only</li>
+<li><strong>Standard</strong>: ₦8 - Hybrid processing</li>
+<li><strong>Premium</strong>: ₦25 - Full cloud processing</li>
+</ul>
+<h4 id="monthly-cost-planning">Monthly Cost Planning</h4>
+<p>For 1000 sessions/month:</p>
+<ul>
+<li><strong>All Basic</strong>: ₦0</li>
+<li><strong>All Standard</strong>: ₦8,000</li>
+<li><strong>All Premium</strong>: ₦25,000</li>
+<li><strong>Mixed (70% Standard)</strong>: ₦5,600</li>
+</ul>
+<h3 id="cost-optimization-strategies">Cost Optimization Strategies</h3>
+<ol>
+<li><strong>Recommend Standard mode</strong> for most clients</li>
+<li><strong>Use Premium only</strong> for high-value orders</li>
+<li><strong>Train staff</strong> on photo quality to reduce retakes</li>
+<li><strong>Monitor API usage</strong> monthly</li>
+</ol>
+<h2 id="step-3-staff-management">Step 3: Staff Management</h2>
+<h3 id="tailor-account-management">Tailor Account Management</h3>
+<ul>
+<li><strong>Create staff accounts</strong> with appropriate permissions</li>
+<li><strong>Assign client territories</strong> or specializations</li>
+<li><strong>Monitor productivity</strong> and quality metrics</li>
+<li><strong>Provide training</strong> on system usage</li>
+</ul>
+<h3 id="performance-tracking">Performance Tracking</h3>
+<p>Monitor key metrics:</p>
+<ul>
+<li><strong>Sessions completed</strong> per tailor per day</li>
+<li><strong>Client satisfaction</strong> ratings</li>
+<li><strong>Rework requests</strong> (quality indicator)</li>
+<li><strong>Response time</strong> to client inquiries</li>
+</ul>
+<h3 id="training-programs">Training Programs</h3>
+<p>Ensure staff competency in:</p>
+<ul>
+<li><strong>System navigation</strong></li>
+<li><strong>Quality control processes</strong></li>
+<li><strong>Client communication</strong></li>
+<li><strong>Data export procedures</strong></li>
+</ul>
+<h2 id="step-4-business-analytics">Step 4: Business Analytics</h2>
+<h3 id="client-analytics">Client Analytics</h3>
+<p>Track business insights:</p>
+<ul>
+<li><strong>Peak usage times</strong> for staffing optimization</li>
+<li><strong>Popular garment types</strong> for inventory planning</li>
+<li><strong>Geographic distribution</strong> of clients</li>
+<li><strong>Repeat customer rates</strong></li>
+</ul>
+<h3 id="revenue-impact-measurement">Revenue Impact Measurement</h3>
+<p>Calculate BodyFit's business impact:</p>
+<ul>
+<li><strong>Time savings</strong> per measurement session</li>
+<li><strong>Reduced fitting appointments</strong> needed</li>
+<li><strong>Improved client satisfaction</strong> scores</li>
+<li><strong>Increased order volume</strong> capacity</li>
+</ul>
+<h3 id="growth-planning">Growth Planning</h3>
+<p>Use data for business decisions:</p>
+<ul>
+<li><strong>Capacity planning</strong>: When to hire more tailors</li>
+<li><strong>Location expansion</strong>: Where demand is highest</li>
+<li><strong>Service offerings</strong>: Which garments are most popular</li>
+<li><strong>Pricing strategy</strong>: Premium vs. standard positioning</li>
+</ul>
+<h2 id="step-5-nigerian-market-compliance">Step 5: Nigerian Market Compliance</h2>
+<h3 id="ndpr-compliance-management">NDPR Compliance Management</h3>
+<p>Ensure legal compliance:</p>
+<ul>
+<li><strong>Regular data audits</strong></li>
+<li><strong>Client consent management</strong></li>
+<li><strong>Data retention policies</strong> (90-day photo deletion)</li>
+<li><strong>Breach response procedures</strong></li>
+</ul>
+<h3 id="cbn-compliance-future-payment-features">CBN Compliance (Future Payment Features)</h3>
+<p>Prepare for payment integration:</p>
+<ul>
+<li><strong>KYC procedures</strong> for business accounts</li>
+<li><strong>Transaction monitoring</strong> requirements</li>
+<li><strong>Reporting obligations</strong> to regulatory bodies</li>
+<li><strong>AML/CFT compliance</strong> measures</li>
+</ul>
+<hr>
+<h1 id="%F0%9F%94%A7-administrator-tutorial">🔧 ADMINISTRATOR TUTORIAL</h1>
+<p><em>&quot;System configuration and maintenance&quot;</em></p>
+<h2 id="overview-for-administrators">Overview for Administrators</h2>
+<p>System administrators manage:</p>
+<ul>
+<li>Server configuration and monitoring</li>
+<li>User access and permissions</li>
+<li>Data backup and security</li>
+<li>Performance optimization</li>
+</ul>
+<h2 id="step-1-system-access-and-monitoring">Step 1: System Access and Monitoring</h2>
+<h3 id="accessing-admin-panel">Accessing Admin Panel</h3>
+<ol>
+<li><strong>Navigate to</strong>: http://localhost:9156/admin</li>
+<li><strong>Login with admin credentials</strong></li>
+<li><strong>Access system dashboard</strong></li>
+</ol>
+<h3 id="monitoring-tools">Monitoring Tools</h3>
+<ul>
+<li><strong>Prometheus</strong>: http://localhost:3847 - Metrics collection</li>
+<li><strong>Grafana</strong>: http://localhost:3967 - Visual dashboards</li>
+<li><strong>Redis Commander</strong>: http://localhost:6741 - Cache management</li>
+<li><strong>Database</strong>: Direct PostgreSQL access on port 7234</li>
+</ul>
+<h3 id="health-checks">Health Checks</h3>
+<p>Monitor these key indicators:</p>
+<ul>
+<li><strong>API Response Time</strong>: Should be &lt;2 seconds</li>
+<li><strong>Database Connections</strong>: Monitor connection pool</li>
+<li><strong>Redis Memory Usage</strong>: Keep under 80%</li>
+<li><strong>Disk Space</strong>: Monitor photo storage usage</li>
+</ul>
+<h2 id="step-2-user-management">Step 2: User Management</h2>
+<h3 id="creating-user-accounts">Creating User Accounts</h3>
+<ol>
+<li><strong>Access user management</strong> panel</li>
+<li><strong>Select user type</strong>: Client, Tailor, Business Owner</li>
+<li><strong>Set permissions</strong> appropriately</li>
+<li><strong>Send welcome credentials</strong></li>
+</ol>
+<h3 id="permission-levels">Permission Levels</h3>
+<ul>
+<li><strong>Clients</strong>: Measurement sessions only</li>
+<li><strong>Tailors</strong>: Client management + measurements</li>
+<li><strong>Business Owners</strong>: Multi-location + analytics</li>
+<li><strong>Admins</strong>: Full system access</li>
+</ul>
+<h3 id="account-security">Account Security</h3>
+<ul>
+<li><strong>Enforce strong passwords</strong></li>
+<li><strong>Enable two-factor authentication</strong></li>
+<li><strong>Regular password updates</strong></li>
+<li><strong>Monitor login activities</strong></li>
+</ul>
+<h2 id="step-3-system-configuration">Step 3: System Configuration</h2>
+<h3 id="environment-variables">Environment Variables</h3>
+<p>Critical settings in backend/.env:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># API Keys</span>
+GEMINI_API_KEY=your-api-key
+JWT_SECRET_KEY=secure-secret-key
+
+<span class="hljs-comment"># Database</span>
+DATABASE_URL=postgresql://user:pass@localhost:7234/bodyfit
+REDIS_URL=redis://localhost:5847/0
+
+<span class="hljs-comment"># Nigerian Settings  </span>
+USD_TO_NAIRA_RATE=1650
+DEFAULT_PROCESSING_MODE=hybrid_validation
+
+<span class="hljs-comment"># Security</span>
+CORS_ORIGINS=http://localhost:4156,https://yourdomain.com
+BCRYPT_ROUNDS=12
+</div></code></pre>
+<h3 id="processing-mode-configuration">Processing Mode Configuration</h3>
+<p>Set system defaults:</p>
+<ul>
+<li><strong>Default mode</strong>: Standard (₦8) recommended</li>
+<li><strong>Quality thresholds</strong>: Minimum confidence scores</li>
+<li><strong>Timeout settings</strong>: API call timeouts</li>
+<li><strong>Retry logic</strong>: Failed processing attempts</li>
+</ul>
+<h2 id="step-4-backup-and-recovery">Step 4: Backup and Recovery</h2>
+<h3 id="automated-backup-setup">Automated Backup Setup</h3>
+<p>Configure daily backups:</p>
+<pre class="hljs"><code><div><span class="hljs-comment"># Database backup script</span>
+./scripts/backup-database.sh
+
+<span class="hljs-comment"># File backup  </span>
+tar -czf backup-$(date +%Y%m%d).tar.gz uploads/ ssl/
+</div></code></pre>
+<h3 id="backup-schedule">Backup Schedule</h3>
+<ul>
+<li><strong>Database</strong>: Daily at 2 AM</li>
+<li><strong>Photos</strong>: Weekly (before deletion)</li>
+<li><strong>Configuration</strong>: After any changes</li>
+<li><strong>Logs</strong>: Monthly rotation</li>
+</ul>
+<h3 id="recovery-procedures">Recovery Procedures</h3>
+<ol>
+<li><strong>Database Recovery</strong>: Restore from PostgreSQL dump</li>
+<li><strong>Photo Recovery</strong>: Restore from file backup</li>
+<li><strong>Configuration</strong>: Restore environment files</li>
+<li><strong>Full System</strong>: Complete Docker rebuild</li>
+</ol>
+<h2 id="step-5-performance-optimization">Step 5: Performance Optimization</h2>
+<h3 id="database-optimization">Database Optimization</h3>
+<ul>
+<li><strong>Regular VACUUM</strong> operations</li>
+<li><strong>Index optimization</strong> for query performance</li>
+<li><strong>Connection pool</strong> tuning</li>
+<li><strong>Query performance</strong> monitoring</li>
+</ul>
+<h3 id="api-performance">API Performance</h3>
+<ul>
+<li><strong>Response time</strong> monitoring</li>
+<li><strong>Rate limiting</strong> implementation</li>
+<li><strong>Caching strategy</strong> optimization</li>
+<li><strong>Load balancing</strong> setup</li>
+</ul>
+<h3 id="nigerian-network-optimization">Nigerian Network Optimization</h3>
+<ul>
+<li><strong>Image compression</strong> for mobile networks</li>
+<li><strong>CDN setup</strong> for static assets</li>
+<li><strong>Progressive loading</strong> implementation</li>
+<li><strong>Offline capability</strong> development</li>
+</ul>
+<h2 id="step-6-security-management">Step 6: Security Management</h2>
+<h3 id="security-measures">Security Measures</h3>
+<ul>
+<li><strong>SSL/TLS encryption</strong> for all traffic</li>
+<li><strong>API key rotation</strong> schedule</li>
+<li><strong>Input validation</strong> on all endpoints</li>
+<li><strong>SQL injection</strong> prevention</li>
+<li><strong>XSS protection</strong> implementation</li>
+</ul>
+<h3 id="nigerian-compliance">Nigerian Compliance</h3>
+<ul>
+<li><strong>NDPR compliance</strong> monitoring</li>
+<li><strong>Data retention</strong> policy enforcement</li>
+<li><strong>Consent management</strong> system</li>
+<li><strong>Breach notification</strong> procedures</li>
+</ul>
+<h3 id="monitoring-and-alerts">Monitoring and Alerts</h3>
+<p>Set up alerts for:</p>
+<ul>
+<li><strong>Failed login attempts</strong> (potential attacks)</li>
+<li><strong>API usage spikes</strong> (unusual activity)</li>
+<li><strong>Error rate increases</strong> (system issues)</li>
+<li><strong>Storage space</strong> warnings</li>
+</ul>
+<hr>
+<h1 id="%F0%9F%93%B1-mobile-user-guide">📱 MOBILE USER GUIDE</h1>
+<p><em>&quot;Using BodyFit on your phone or tablet&quot;</em></p>
+<h2 id="mobile-optimized-experience">Mobile-Optimized Experience</h2>
+<p>BodyFit is designed mobile-first for Nigerian users:</p>
+<ul>
+<li><strong>Responsive design</strong> for all screen sizes</li>
+<li><strong>Touch-friendly interface</strong></li>
+<li><strong>Optimized for 3G/4G</strong> networks</li>
+<li><strong>Lightweight image processing</strong></li>
+</ul>
+<h2 id="mobile-photo-capture-tips">Mobile Photo Capture Tips</h2>
+<h3 id="camera-settings">Camera Settings</h3>
+<ul>
+<li><strong>Use rear camera</strong> for better quality</li>
+<li><strong>Enable HDR</strong> if available</li>
+<li><strong>Turn off flash</strong> (use natural light)</li>
+<li><strong>Clean camera lens</strong> before starting</li>
+</ul>
+<h3 id="lighting-for-mobile">Lighting for Mobile</h3>
+<ul>
+<li><strong>Golden hour</strong>: Morning or late afternoon</li>
+<li><strong>Avoid direct sunlight</strong> (creates harsh shadows)</li>
+<li><strong>Even lighting</strong> from windows</li>
+<li><strong>Avoid dim indoor lighting</strong></li>
+</ul>
+<h3 id="stability-tips">Stability Tips</h3>
+<ul>
+<li><strong>Hold phone steady</strong> with both hands</li>
+<li><strong>Use timer feature</strong> to avoid shake</li>
+<li><strong>Lean against wall</strong> for stability</li>
+<li><strong>Take multiple shots</strong> and choose best</li>
+</ul>
+<hr>
+<h1 id="%F0%9F%86%98-troubleshooting-guide">🆘 TROUBLESHOOTING GUIDE</h1>
+<h2 id="common-issues-and-solutions">Common Issues and Solutions</h2>
+<h3 id="photo-upload-problems">Photo Upload Problems</h3>
+<p><strong>Issue</strong>: Photos won't upload
+<strong>Solutions</strong>:</p>
+<ol>
+<li><strong>Check internet connection</strong></li>
+<li><strong>Reduce photo file size</strong> (compress if needed)</li>
+<li><strong>Try different photo format</strong> (JPG recommended)</li>
+<li><strong>Clear browser cache</strong> and retry</li>
+</ol>
+<h3 id="measurement-accuracy-issues">Measurement Accuracy Issues</h3>
+<p><strong>Issue</strong>: Results seem inaccurate
+<strong>Solutions</strong>:</p>
+<ol>
+<li><strong>Verify calibration sheet</strong> was printed correctly</li>
+<li><strong>Check photo quality</strong> against requirements</li>
+<li><strong>Use tape measure override</strong> for critical measurements</li>
+<li><strong>Retake photos</strong> with better lighting</li>
+</ol>
+<h3 id="system-access-problems">System Access Problems</h3>
+<p><strong>Issue</strong>: Cannot access BodyFit
+<strong>Solutions</strong>:</p>
+<ol>
+<li><strong>Check URL</strong>: http://localhost:4156/index.html</li>
+<li><strong>Try different browser</strong> (Chrome, Safari, Firefox)</li>
+<li><strong>Disable ad blockers</strong> temporarily</li>
+<li><strong>Clear browser data</strong> and retry</li>
+</ol>
+<h3 id="whatsapp-integration-issues">WhatsApp Integration Issues</h3>
+<p><strong>Issue</strong>: WhatsApp sharing not working
+<strong>Solutions</strong>:</p>
+<ol>
+<li><strong>Ensure WhatsApp is installed</strong> on device</li>
+<li><strong>Check phone number format</strong> (+234...)</li>
+<li><strong>Try manual copy-paste</strong> of message</li>
+<li><strong>Use alternative sharing</strong> (email, SMS)</li>
+</ol>
+<hr>
+<h1 id="%F0%9F%93%9E-support-and-contact">📞 SUPPORT AND CONTACT</h1>
+<h2 id="getting-help">Getting Help</h2>
+<h3 id="immediate-support">Immediate Support</h3>
+<ul>
+<li><strong>📱 WhatsApp</strong>: +234-800-BODYFIT</li>
+<li><strong>📧 Email</strong>: support@bodyfit.ng</li>
+<li><strong>🔗 Website</strong>: https://bodyfit.ng/support</li>
+</ul>
+<h3 id="business-hours">Business Hours</h3>
+<ul>
+<li><strong>Nigeria Time</strong>: Mon-Fri 8AM-6PM WAT</li>
+<li><strong>Emergency Support</strong>: 24/7 via WhatsApp</li>
+<li><strong>Response Time</strong>: Within 2 hours during business hours</li>
+</ul>
+<h3 id="training-sessions">Training Sessions</h3>
+<p>We offer free training for:</p>
+<ul>
+<li><strong>Fashion businesses</strong> (group sessions)</li>
+<li><strong>Individual tailors</strong> (one-on-one)</li>
+<li><strong>Business owners</strong> (management training)</li>
+</ul>
+<h3 id="community-support">Community Support</h3>
+<ul>
+<li><strong>Facebook Group</strong>: BodyFit Nigeria Users</li>
+<li><strong>Telegram Channel</strong>: @BodyFitNG</li>
+<li><strong>YouTube</strong>: BodyFit Tutorials</li>
+</ul>
+<hr>
+<h2 id="%F0%9F%8F%81-conclusion">🏁 Conclusion</h2>
+<p>BodyFit revolutionizes the Nigerian fashion industry by making professional body measurements accessible, affordable, and accurate. Whether you're a client seeking perfect fit, a tailor managing multiple orders, or a business owner scaling operations, BodyFit provides the tools for success.</p>
+<p><strong>Ready to get started?</strong> Visit http://localhost:4156/index.html and begin your BodyFit journey today!</p>
+<hr>
+<p><em>Made with ❤️ for Nigerian Fashion Industry</em>
+<em>BodyFit - Precision in Every Stitch</em> 🇳🇬✨</p>
+
+</body>
+</html>

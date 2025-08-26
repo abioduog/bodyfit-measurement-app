@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BodyFit Measurements - Professional Body Measurement Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container flex justify-between items-center py-16">
+            <div class="nav-brand">
+                <h2 class="m-0">BodyFit</h2>
+            </div>
+            <div class="nav-actions gap-8 flex">
+                <button class="btn btn--outline" id="tailorLoginBtn">Tailor Login</button>
+                <button class="btn btn--primary" id="newMeasurementBtn">New Measurement</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page -->
+    <div id="landingPage" class="page active">
+        <div class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Professional Body Measurements</h1>
+                    <p>Get accurate body measurements using just your smartphone camera and our calibration system.</p>
+                    
+                    <div class="hero-actions gap-16 flex flex-col">
+                        <div class="client-section card">
+                            <div class="card__body">
+                                <h3>Start New Measurement</h3>
+                                <p>For clients: Take photos and get your measurements</p>
+                                <input type="text" id="sessionInput" class="form-control mb-8" placeholder="Enter session ID (optional)">
+                                <button class="btn btn--primary btn--full-width" id="startMeasurement">Start Measurement</button>
+                            </div>
+                        </div>
+                        
+                        <div class="tailor-section card">
+                            <div class="card__body">
+                                <h3>Tailor Dashboard</h3>
+                                <p>For tailors: Manage sessions and export measurements</p>
+                                <button class="btn btn--secondary btn--full-width" id="accessDashboard">Access Dashboard</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Client Flow Pages -->
+    
+    <!-- Step 1: Client Information -->
+    <div id="clientInfoPage" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 16.6%"></div>
+            </div>
+            
+            <div class="step-content">
+                <h2>Client Information</h2>
+                <p>Please provide your basic information to start the measurement process.</p>
+                
+                <form id="clientInfoForm" class="form-container">
+                    <div class="form-group">
+                        <label class="form-label">Full Name *</label>
+                        <input type="text" id="clientName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Phone/WhatsApp *</label>
+                        <input type="tel" id="clientPhone" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" id="clientEmail" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" id="clientLocation" class="form-control" placeholder="City, Country">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Height (cm) *</label>
+                        <input type="number" id="clientHeight" class="form-control" min="120" max="220" step="0.1" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Garment Type</label>
+                        <select id="garmentType" class="form-control">
+                            <option value="suit">Suit</option>
+                            <option value="dress">Dress</option>
+                            <option value="shirt">Shirt</option>
+                            <option value="pants">Pants</option>
+                            <option value="blazer">Blazer</option>
+                        </select>
+                    </div>
+                    
+                    <div class="step-actions">
+                        <button type="button" class="btn btn--outline" id="backToLanding">Back</button>
+                        <button type="submit" class="btn btn--primary">Continue</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 2: Consent & Instructions -->
+    <div id="consentPage" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 33.3%"></div>
+            </div>
+            
+            <div class="step-content">
+                <h2>Instructions & Consent</h2>
+                
+                <div class="consent-content card">
+                    <div class="card__body">
+                        <h3>How it works</h3>
+                        <ol class="instruction-list">
+                            <li>Print the calibration sheet (provided next)</li>
+                            <li>Place the sheet on a wall at waist height</li>
+                            <li>Take 4 photos: Front, Side, Back, and Arm-relaxed</li>
+                            <li>Our system will calculate your measurements</li>
+                            <li>Your tailor will review and finalize the measurements</li>
+                        </ol>
+                        
+                        <h3>Data Privacy & Consent</h3>
+                        <p>By proceeding, you consent to:</p>
+                        <ul>
+                            <li>Uploading photos for measurement extraction</li>
+                            <li>Storing your measurements for tailoring purposes</li>
+                            <li>Sharing data with your tailor</li>
+                            <li>Automatic deletion of photos after 90 days</li>
+                        </ul>
+                        
+                        <div class="consent-checkbox">
+                            <input type="checkbox" id="consentCheck" required>
+                            <label for="consentCheck">I understand and consent to the data processing described above</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-actions">
+                    <button type="button" class="btn btn--outline" id="backToClientInfo">Back</button>
+                    <button type="button" class="btn btn--primary" id="proceedToCalibration" disabled>Continue</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3: Calibration Sheet -->
+    <div id="calibrationPage" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 50%"></div>
+            </div>
+            
+            <div class="step-content">
+                <h2>Calibration Sheet</h2>
+                <p>Print this calibration sheet and place it on the wall behind you during photo capture.</p>
+                
+                <div class="calibration-container">
+                    <div class="calibration-sheet card">
+                        <div class="card__body">
+                            <div class="sheet-header">
+                                <h3>BodyFit Calibration Sheet</h3>
+                                <p>Print at 100% scale - do not resize</p>
+                            </div>
+                            
+                            <div class="calibration-squares">
+                                <div class="square square-10">
+                                    <span>10 cm</span>
+                                </div>
+                                <div class="square square-20">
+                                    <span>20 cm</span>
+                                </div>
+                            </div>
+                            
+                            <div class="ruler">
+                                <div class="ruler-marks">
+                                    <span>0</span>
+                                    <span>5</span>
+                                    <span>10</span>
+                                    <span>15</span>
+                                    <span>20</span>
+                                    <span>25</span>
+                                </div>
+                                <div class="ruler-label">25 cm ruler</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="print-instructions card">
+                        <div class="card__body">
+                            <h3>Printing Instructions</h3>
+                            <ul>
+                                <li>Use A4 paper in landscape orientation</li>
+                                <li>Print at 100% scale (no scaling/fit to page)</li>
+                                <li>Use a regular printer - color or black & white</li>
+                                <li>Tape the sheet to a plain wall at waist height</li>
+                                <li>Ensure the sheet is flat and well-lit</li>
+                            </ul>
+                            
+                            <button class="btn btn--secondary btn--full-width" id="downloadCalibration">Download PDF</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-actions">
+                    <button type="button" class="btn btn--outline" id="backToConsent">Back</button>
+                    <button type="button" class="btn btn--primary" id="readyForPhotos">I'm Ready for Photos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 4: Photo Capture -->
+    <div id="photoCaptorePage" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 66.6%"></div>
+            </div>
+            
+            <div class="step-content">
+                <h2>Photo Capture</h2>
+                <div class="photo-progress">
+                    <span>Photo <span id="currentPhotoNum">1</span> of 4: <span id="currentPhotoType">Front View</span></span>
+                </div>
+                
+                <div class="camera-container">
+                    <div class="camera-preview card">
+                        <div class="card__body">
+                            <div class="upload-area" id="photoUploadArea">
+                                <div class="upload-icon">📷</div>
+                                <p>Take or upload photo</p>
+                                <input type="file" id="photoInput" accept="image/*" class="hidden">
+                                <div class="upload-buttons">
+                                    <button class="btn btn--primary" id="takePhotoBtn">📷 Use Camera</button>
+                                    <button class="btn btn--outline" id="uploadPhotoBtn">📁 Upload File</button>
+                                </div>
+                            </div>
+
+                            <div class="camera-area hidden" id="cameraArea">
+                                <video id="cameraPreview" autoplay muted playsinline style="width: 100%; max-width: 400px; border-radius: 8px;"></video>
+                                <canvas id="photoCanvas" style="display: none;"></canvas>
+                                <div class="camera-controls">
+                                    <button class="btn btn--outline btn--sm" id="cancelCameraBtn">Cancel</button>
+                                    <button class="btn btn--primary btn--sm" id="captureBtn">📷 Capture</button>
+                                </div>
+                            </div>
+                            
+                            <div class="photo-preview hidden" id="photoPreview">
+                                <img id="previewImage" alt="Photo preview">
+                                <div class="preview-actions">
+                                    <button class="btn btn--outline btn--sm" id="retakePhoto">Retake</button>
+                                    <button class="btn btn--primary btn--sm" id="usePhoto">Use Photo</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="photo-instructions card">
+                        <div class="card__body">
+                            <h3 id="photoInstructionTitle">Front View Instructions</h3>
+                            <div id="photoInstructionContent">
+                                <ul>
+                                    <li>Stand straight facing the camera</li>
+                                    <li>Arms slightly away from your body</li>
+                                    <li>Ensure calibration sheet is visible on the wall behind you</li>
+                                    <li>Full body should be in frame from head to toes</li>
+                                    <li>Camera should be at waist height</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="validation-results card hidden" id="validationResults">
+                    <div class="card__body">
+                        <h3>Photo Validation</h3>
+                        <div class="validation-checks" id="validationChecks">
+                            <!-- Validation results will be inserted here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-actions">
+                    <button type="button" class="btn btn--outline" id="backToCalibration">Back</button>
+                    <button type="button" class="btn btn--primary hidden" id="nextPhoto">Next Photo</button>
+                    <button type="button" class="btn btn--primary hidden" id="finishPhotos">Finish Photos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 5: Optional Tape Measurements -->
+    <div id="tapeMeasurementsPage" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 83.3%"></div>
+            </div>
+            
+            <div class="step-content">
+                <h2>Optional Tape Measurements</h2>
+                <p>For improved accuracy, you can provide tape measurements for key areas. This is optional but recommended.</p>
+                
+                <div class="tape-measurements">
+                    <div class="measurement-card card">
+                        <div class="card__body">
+                            <h3>Bust/Chest</h3>
+                            <input type="number" id="tapeBust" class="form-control" placeholder="Measurement in cm" step="0.1">
+                            <input type="file" id="tapeBustPhoto" accept="image/*" class="form-control mt-8">
+                            <label class="form-label">Photo of tape measurement (optional)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="measurement-card card">
+                        <div class="card__body">
+                            <h3>Waist</h3>
+                            <input type="number" id="tapeWaist" class="form-control" placeholder="Measurement in cm" step="0.1">
+                            <input type="file" id="tapeWaistPhoto" accept="image/*" class="form-control mt-8">
+                            <label class="form-label">Photo of tape measurement (optional)</label>
+                        </div>
+                    </div>
+                    
+                    <div class="measurement-card card">
+                        <div class="card__body">
+                            <h3>Full Hip</h3>
+                            <input type="number" id="tapeHip" class="form-control" placeholder="Measurement in cm" step="0.1">
+                            <input type="file" id="tapeHipPhoto" accept="image/*" class="form-control mt-8">
+                            <label class="form-label">Photo of tape measurement (optional)</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="step-actions">
+                    <button type="button" class="btn btn--outline" id="backToPhotos">Back</button>
+                    <button type="button" class="btn btn--secondary" id="skipTapeMeasurements">Skip</button>
+                    <button type="button" class="btn btn--primary" id="submitMeasurements">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 6: Processing & Success -->
+    <div id="processingPage" class="page">
+        <div class="container">
+            <div class="progress-bar">
+                <div class="progress" style="width: 100%"></div>
+            </div>
+            
+            <div class="step-content">
+                <div class="processing-container" id="processingContainer">
+                    <div class="card">
+                        <div class="card__body">
+                            <h2>Processing Your Measurements</h2>
+                            <div class="processing-animation">
+                                <div class="spinner"></div>
+                            </div>
+                            <p id="processingStatus">Analyzing photos and extracting measurements...</p>
+                            
+                            <div class="processing-steps">
+                                <div class="process-step" id="step1">
+                                    <span class="step-icon">⏳</span>
+                                    <span>Detecting calibration sheet</span>
+                                </div>
+                                <div class="process-step" id="step2">
+                                    <span class="step-icon">⏳</span>
+                                    <span>Analyzing pose landmarks</span>
+                                </div>
+                                <div class="process-step" id="step3">
+                                    <span class="step-icon">⏳</span>
+                                    <span>Computing measurements</span>
+                                </div>
+                                <div class="process-step" id="step4">
+                                    <span class="step-icon">⏳</span>
+                                    <span>Validating results</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="success-container card hidden" id="successContainer">
+                    <div class="card__body">
+                        <h2>✅ Measurements Complete!</h2>
+                        <p>Your session has been successfully processed.</p>
+                        
+                        <div class="session-info">
+                            <div class="info-item">
+                                <strong>Session ID:</strong> <span id="finalSessionId"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Measurements Extracted:</strong> <span id="measurementCount"></span>
+                            </div>
+                            <div class="info-item">
+                                <strong>Confidence Score:</strong> <span id="confidenceScore"></span>
+                            </div>
+                        </div>
+                        
+                        <p>Your tailor will review these measurements and contact you if any adjustments are needed.</p>
+                        
+                        <div class="success-actions">
+                            <button class="btn btn--primary" id="viewMeasurements">View Measurements</button>
+                            <button class="btn btn--outline" id="startNewSession">Start New Session</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tailor Dashboard -->
+    <div id="tailorDashboard" class="page">
+        <div class="dashboard-header">
+            <div class="container flex justify-between items-center py-16">
+                <h2>Tailor Dashboard</h2>
+                <div class="dashboard-actions gap-8 flex">
+                    <button class="btn btn--secondary" id="createSessionLink">Create Session Link</button>
+                    <button class="btn btn--outline" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="dashboard-filters mb-8">
+                <div class="filters flex gap-8">
+                    <select id="statusFilter" class="form-control">
+                        <option value="">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="processing">Processing</option>
+                        <option value="complete">Complete</option>
+                        <option value="needs_review">Needs Review</option>
+                    </select>
+                    
+                    <select id="garmentFilter" class="form-control">
+                        <option value="">All Garments</option>
+                        <option value="suit">Suit</option>
+                        <option value="dress">Dress</option>
+                        <option value="shirt">Shirt</option>
+                        <option value="pants">Pants</option>
+                        <option value="blazer">Blazer</option>
+                    </select>
+                    
+                    <button class="btn btn--outline" id="refreshSessions">Refresh</button>
+                </div>
+            </div>
+            
+            <div class="sessions-table card">
+                <div class="card__body">
+                    <h3>Measurement Sessions</h3>
+                    <div class="table-container">
+                        <table class="sessions-table">
+                            <thead>
+                                <tr>
+                                    <th>Session ID</th>
+                                    <th>Client</th>
+                                    <th>Phone</th>
+                                    <th>Garment</th>
+                                    <th>Status</th>
+                                    <th>Confidence</th>
+                                    <th>Created</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sessionsTableBody">
+                                <!-- Sessions will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Session Detail View -->
+    <div id="sessionDetailPage" class="page">
+        <div class="session-header">
+            <div class="container flex justify-between items-center py-16">
+                <div>
+                    <h2 id="sessionTitle">Session Details</h2>
+                    <p id="sessionSubtitle" class="m-0"></p>
+                </div>
+                <div class="session-actions gap-8 flex">
+                    <button class="btn btn--secondary" id="exportSession">Export Data</button>
+                    <button class="btn btn--outline" id="backToDashboard">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="session-content">
+                <!-- Photos Section -->
+                <div class="photos-section card mb-16">
+                    <div class="card__body">
+                        <h3>Photos</h3>
+                        <div class="photo-gallery" id="photoGallery">
+                            <!-- Photos will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Measurements Section -->
+                <div class="measurements-section card">
+                    <div class="card__body">
+                        <div class="measurements-header flex justify-between items-center mb-16">
+                            <h3>Measurements</h3>
+                            <div class="measurement-actions gap-8 flex">
+                                <button class="btn btn--secondary btn--sm" id="editMeasurements">Edit Mode</button>
+                                <button class="btn btn--primary btn--sm hidden" id="saveMeasurements">Save Changes</button>
+                                <button class="btn btn--outline btn--sm hidden" id="cancelEdit">Cancel</button>
+                            </div>
+                        </div>
+                        
+                        <div class="measurements-grid" id="measurementsGrid">
+                            <!-- Measurements will be populated here -->
+                        </div>
+                        
+                        <div class="notes-section mt-16">
+                            <label class="form-label">Notes</label>
+                            <textarea id="sessionNotes" class="form-control" rows="3" placeholder="Add notes about the session, fit preferences, or adjustments needed..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Lightbox -->
+    <div id="photoLightbox" class="lightbox hidden">
+        <div class="lightbox-overlay"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            <img id="lightboxImage" alt="Photo">
+            <div class="lightbox-info">
+                <h3 id="lightboxTitle"></h3>
+                <div id="lightboxValidation"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Session Data</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Choose your export format:</p>
+                <div class="export-options">
+                    <button class="btn btn--outline btn--full-width mb-8" id="exportCSV">Download CSV</button>
+                    <button class="btn btn--outline btn--full-width mb-8" id="exportExcel">Download Excel</button>
+                    <button class="btn btn--secondary btn--full-width" id="exportWhatsApp">Share via WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p id="loadingText">Loading...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

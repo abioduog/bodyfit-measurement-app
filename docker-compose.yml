@@ -1,0 +1,196 @@
+# Docker Compose for BodyFit Measurement App
+# Complete stack with hybrid ML/CV processing
+
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: bodyfit-db
+    environment:
+      POSTGRES_DB: bodyfit
+      POSTGRES_USER: bodyfit
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-bodyfit123}
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "7234:5432"
+    networks:
+      - bodyfit-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bodyfit -d bodyfit"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+  # Redis for Celery and caching
+  redis:
+    image: redis:7-alpine
+    container_name: bodyfit-redis
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    ports:
+      - "5847:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - bodyfit-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bodyfit-backend
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://bodyfit:${DB_PASSWORD:-bodyfit123}@db:5432/bodyfit
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - JWT_SECRET_KEY=${JWT_SECRET_KEY:-your-super-secret-key}
+      - API_ENV=production
+      - CORS_ORIGINS=http://localhost:4156,http://localhost:8080,http://localhost:9156,https://bodyfit.ng
+      - USD_TO_NAIRA_RATE=${USD_TO_NAIRA_RATE:-1650}
+    ports:
+      - "9156:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./backend/logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - bodyfit-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+
+  # Celery Worker for background processing
+  celery-worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bodyfit-celery
+    environment:
+      - DATABASE_URL=postgresql+asyncpg://bodyfit:${DB_PASSWORD:-bodyfit123}@db:5432/bodyfit
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - USD_TO_NAIRA_RATE=${USD_TO_NAIRA_RATE:-1650}
+    command: celery -A main.celery worker --loglevel=info --concurrency=2
+    volumes:
+      - ./uploads:/app/uploads
+      - ./backend/logs:/app/logs
+    depends_on:
+      - db
+      - redis
+    networks:
+      - bodyfit-network
+    restart: unless-stopped
+
+  # Static Frontend (HTML/CSS/JS served via nginx)
+  # Note: Frontend dockerfile removed, serving static files directly
+  # Current setup uses Python HTTP server or nginx to serve static files
+
+  # Nginx Reverse Proxy
+  nginx:
+    image: nginx:alpine
+    container_name: bodyfit-nginx
+    ports:
+      - "8247:80"
+      - "4443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./ssl:/etc/nginx/ssl:ro
+      - ./frontend/public:/var/www/html:ro
+    depends_on:
+      - frontend
+      - backend
+    networks:
+      - bodyfit-network
+    restart: unless-stopped
+
+  # Monitoring with Prometheus
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: bodyfit-prometheus
+    command:
+      - '--config.file=/etc/prometheus/prometheus.yml'
+      - '--storage.tsdb.path=/prometheus'
+      - '--web.console.libraries=/etc/prometheus/console_libraries'
+      - '--web.console.templates=/etc/prometheus/consoles'
+      - '--web.enable-lifecycle'
+    ports:
+      - "6582:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    networks:
+      - bodyfit-network
+    profiles:
+      - monitoring
+
+  # Grafana for metrics visualization
+  grafana:
+    image: grafana/grafana:latest
+    container_name: bodyfit-grafana
+    ports:
+      - "3847:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin123}
+      - GF_USERS_ALLOW_SIGN_UP=false
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./monitoring/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+    depends_on:
+      - prometheus
+    networks:
+      - bodyfit-network
+    profiles:
+      - monitoring
+
+  # Redis Commander for Redis management
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: bodyfit-redis-commander
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    ports:
+      - "9573:8081"
+    depends_on:
+      - redis
+    networks:
+      - bodyfit-network
+    profiles:
+      - dev
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+  prometheus_data:
+    driver: local
+  grafana_data:
+    driver: local
+
+networks:
+  bodyfit-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

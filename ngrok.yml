@@ -1,0 +1,89 @@
+# BodyFit Ngrok Configuration
+# Compatible with ngrok v3+ (Free & Paid accounts)
+
+version: '2'
+
+# Global settings
+log_level: info
+log_format: logfmt
+log: /tmp/ngrok.log
+
+# Console UI settings
+console_ui: true
+console_ui_color: transparent
+
+# Update settings  
+update_channel: stable
+update_check: true
+
+# Web interface configuration
+web_addr: localhost:4040
+metadata: "BodyFit Nigerian Body Measurement Platform"
+
+# Tunnels configuration
+tunnels:
+  # Frontend tunnel - Main application interface
+  bodyfit-frontend:
+    addr: 4156
+    proto: http
+    inspect: true
+    # Custom headers to help with CORS
+    request_header:
+      add:
+        - "X-Forwarded-Proto: https"
+    # Optional: Add basic auth (uncomment to enable)
+    # auth: "bodyfit:test123"
+    
+  # Backend API tunnel - REST API endpoints (for paid accounts)
+  bodyfit-backend:
+    addr: 9156
+    proto: http
+    inspect: true
+    # Custom headers for API requests
+    request_header:
+      add:
+        - "X-Forwarded-Proto: https"
+        - "X-Real-IP: {client_ip}"
+    # Optional: Add basic auth (uncomment to enable)
+    # auth: "bodyfit:test123"
+
+  # Webhook tunnel - For external integrations (paid accounts)
+  bodyfit-webhook:
+    addr: 9156
+    proto: http
+    inspect: true
+    # Only bind on webhook path
+    request_header:
+      add:
+        - "X-Webhook-Source: ngrok"
+
+# Regional settings (uncomment for specific regions)
+# region: us  # Options: us, eu, ap, au, sa, jp, in
+
+# For Free Accounts: Use single tunnels
+# Start with: ngrok start bodyfit-frontend
+# Or: ngrok http 4156
+
+# For Paid Accounts: Multiple tunnels supported
+# Start with: ngrok start --all
+# Or: ngrok start bodyfit-frontend bodyfit-backend
+
+# Traffic policy (for paid plans only)
+# tunnels:
+#   bodyfit-frontend:
+#     policy:
+#       inbound:
+#         - name: "rate-limit"
+#           rate_limit:
+#             name: "frontend-limit" 
+#             rate: 1000
+#             period: 1m
+#         - name: "compression"
+#           compression: {}
+
+# Custom domains (for paid plans - uncomment to use)
+# tunnels:
+#   bodyfit-frontend:
+#     hostname: bodyfit-app.yourdomain.com
+#   bodyfit-backend: 
+#     hostname: bodyfit-api.yourdomain.com
